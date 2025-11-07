@@ -1,4 +1,4 @@
-package com.epicclawpickscrazifycomedy
+package com.epic.claw.picks.crazify.comedy
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

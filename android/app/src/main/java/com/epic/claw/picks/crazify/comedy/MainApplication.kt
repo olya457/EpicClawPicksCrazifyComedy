@@ -1,4 +1,4 @@
-package com.epicclawpickscrazifycomedy
+package com.epic.claw.picks.crazify.comedy
 
 import android.app.Application
 import com.facebook.react.PackageList
