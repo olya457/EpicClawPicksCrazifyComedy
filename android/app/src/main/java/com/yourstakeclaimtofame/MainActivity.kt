@@ -1,4 +1,4 @@
-package com.approachluxurycomedy
+package com.yourstakeclaimtofame
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

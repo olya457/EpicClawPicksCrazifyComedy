@@ -1,4 +1,4 @@
-package com.approachluxurycomedy
+package com.yourstakeclaimtofame
 
 import android.app.Application
 import com.facebook.react.PackageList

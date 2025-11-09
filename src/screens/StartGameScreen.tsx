@@ -30,7 +30,7 @@ const MAX_ROUNDS = 4;
 
 type Player = { id: string; name: string };
 
-const LIGHT_VIOLET = '#6897f3ff'; 
+const LIGHT_VIOLET = '#223A4A'; 
 
 export default function StartGameScreen({ navigation }: Props) {
   const [players, setPlayers] = useState<Player[]>([
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#6897F3FF',
+    backgroundColor: '#223A4A',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
+  headerTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
 
 
   card: { backgroundColor: '#271C5AE6', borderRadius: 18, padding: 16 },

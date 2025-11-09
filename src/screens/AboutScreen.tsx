@@ -123,7 +123,7 @@ export default function AboutScreen({ navigation }: any) {
   );
 }
 
-const LIGHT_VIOLET = '#6897f3ff';
+const LIGHT_VIOLET = '#223A4A';
 
 const styles = StyleSheet.create({
   pageWrap: { paddingHorizontal: 20, paddingBottom: 28 },
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#6897F3FF',
+    backgroundColor: '#223A4A',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -165,13 +165,13 @@ const styles = StyleSheet.create({
     backgroundColor: LIGHT_VIOLET,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.15,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
+  headerTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
 
   girl: { alignSelf: 'center', width: 200, height: 200, marginTop: 0, marginBottom: -10 },
 
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   textCardOverlap: {
     alignSelf: 'center',
     width: '92%',
-    backgroundColor: '#2A1D66',
+    backgroundColor: '#223A4A',
     borderRadius: 18,
     padding: 14,
     marginTop: -8, 
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   textCard: {
     alignSelf: 'center',
     width: '92%',
-    backgroundColor: '#2A1D66',
+    backgroundColor: '#223A4A',
     borderRadius: 18,
     padding: 14,
     marginTop: 12,

@@ -83,7 +83,7 @@ const CATEGORIES = [
   { key: 'Parody Pitch', img: IMG_PARODY },
 ];
 
-const LIGHT_VIOLET = '#6897f3ff'; 
+const LIGHT_VIOLET = '#223A4A'; 
 
 export default function RandomCategoryScreen({ route, navigation }: Props) {
   const { players, currentIndex, rounds, round, totals } = route.params;
@@ -267,13 +267,13 @@ const styles = StyleSheet.create({
     backgroundColor: LIGHT_VIOLET,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: '#FFFFFF',
     shadowOpacity: 0.15,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 16, fontWeight: '800', letterSpacing: 0.3 },
+  headerTitle: { color: '#FFFFFF', fontSize: 16, fontWeight: '800', letterSpacing: 0.3 },
 
   stage: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
 

@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   hero: { width: width * 0.86, height: width * 1.1 },
   card: {
     width: '100%',
-    backgroundColor: '#271C5AE6',
+    backgroundColor: '#223A4A',
     borderRadius: 18,
     paddingVertical: 18,
     paddingHorizontal: 18,

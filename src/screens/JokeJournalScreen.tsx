@@ -173,7 +173,7 @@ function CreateFolderModal({ visible, onClose }: { visible: boolean; onClose: ()
   );
 }
 
-const LIGHT_VIOLET = '#6897f3ff';
+const LIGHT_VIOLET = '#223A4A';
 
 const styles = StyleSheet.create({
   topBar: {
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#6897F3FF',
+    backgroundColor: '#223A4A',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   headerTitle: {
-    color: '#1B1238',
+    color: '#fff',
     fontSize: 20,
     fontWeight: '900',
     textAlign: 'center',

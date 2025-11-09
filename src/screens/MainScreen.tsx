@@ -27,7 +27,7 @@ const ICON_SETTINGS = require('../assets/icon_settings.png');
 
 const gs = {
   btn: {
-    backgroundColor: '#7A4BFF',
+    backgroundColor: '#223A4A',
     padding: 12,
     borderRadius: 8,
   },
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#6897F3FF',
+    backgroundColor: '#223A4A',
     justifyContent: 'center',
     alignItems: 'center',
   },

@@ -26,7 +26,7 @@ const ICON_PARTY = require('../assets/icon_party.png');
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Folder'>;
 
-const LIGHT_VIOLET = '#6897f3ff';
+const LIGHT_VIOLET = '#223A4A';
 
 export default function FolderScreen({ route, navigation }: Props) {
   const { folderId } = route.params;
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   headerTitle: {
-    color: '#1B1238',
+    color: '#fff',
     fontSize: 20,
     fontWeight: '900',
     textAlign: 'center',

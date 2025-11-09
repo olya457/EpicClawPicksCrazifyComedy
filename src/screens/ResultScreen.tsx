@@ -25,7 +25,7 @@ const BG = require('../assets/onb_bg_stage_purple.png');
 const GIRL = require('../assets/onb_girl_1.png');
 const ICON_BACK = require('../assets/icon_back.png'); 
 
-const LIGHT_VIOLET = '#6897f3ff'; 
+const LIGHT_VIOLET = '#223A4A'; 
 
 const VERTICAL_OFFSET = 60;
 
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
+  headerTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
 
   card: {
     marginHorizontal: 24,

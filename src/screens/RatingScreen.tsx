@@ -19,7 +19,7 @@ const BG = require('../assets/onb_bg_stage_purple.png');
 const ICON_PAUSE = require('../assets/icon_pause.png');
 const ICON_BACK = require('../assets/icon_back.png'); 
 
-const LIGHT_VIOLET = '#6897f3ff';
+const LIGHT_VIOLET = '#223A4A';
 
 export default function RatingScreen({ route, navigation }: Props) {
  
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
+  headerTitle: { color: '#fff', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
 
   centerBox: {
     marginTop: 40,

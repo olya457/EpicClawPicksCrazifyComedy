@@ -8,7 +8,7 @@ import { gs } from '../theme';
 
 const BG = require('../assets/onb_bg_stage_purple.png');
 const ICON_BACK = require('../assets/icon_back.png');
-const LIGHT_VIOLET = '#6897f3ff';
+const LIGHT_VIOLET = '#223A4A';
 
 export default function SettingsScreen({ navigation }: any) {
   const { wipeAll } = useJournal();
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#6897F3FF',
+    backgroundColor: '#223A4A',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -123,10 +123,10 @@ const styles = StyleSheet.create({
   },
   headerCapsule: {
     minWidth: 200, paddingHorizontal: 20, height: 44, borderRadius: 22, backgroundColor: LIGHT_VIOLET,
-    alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6,
+    alignItems: 'center', justifyContent: 'center', shadowColor: '#FFFFFF', shadowOpacity: 0.15, shadowRadius: 6,
     shadowOffset: { width: 0, height: 3 }, elevation: 3,
   },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', textAlign: 'center', letterSpacing: 0.3 },
+  headerTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', textAlign: 'center', letterSpacing: 0.3 },
   card: { marginTop: 48, backgroundColor: '#263669ff', borderRadius: 24, padding: 16 },
   row: {
     height: 56, borderRadius: 16, backgroundColor: '#7f97f3ff', paddingHorizontal: 16, marginBottom: 12,
