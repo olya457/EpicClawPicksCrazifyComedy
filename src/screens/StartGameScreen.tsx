@@ -30,7 +30,7 @@ const MAX_ROUNDS = 4;
 
 type Player = { id: string; name: string };
 
-const LIGHT_VIOLET = '#C9B6FF'; 
+const LIGHT_VIOLET = '#6897f3ff'; 
 
 export default function StartGameScreen({ navigation }: Props) {
   const [players, setPlayers] = useState<Player[]>([
@@ -96,11 +96,11 @@ export default function StartGameScreen({ navigation }: Props) {
       <Animated.View style={[styles.wrap, { opacity: appear, transform: [{ translateY }] }]}>
 
         <View style={styles.topRow}>
-          <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
-            <Image source={ICON_BACK} style={{ width: 36, height: 36 }} />
+          <Pressable onPress={() => navigation.goBack()} hitSlop={10} style={styles.iconWrap}>
+            <Image source={ICON_BACK} style={styles.icon} />
           </Pressable>
 
-          <View style={styles.centerWrap} pointerEvents="none">
+          <View style={styles.headerCapsuleWrap} pointerEvents="none">
             <View style={styles.headerCapsule}>
               <Text style={styles.headerTitle} numberOfLines={1}>
                 Before We Hit the Stage…
@@ -108,7 +108,7 @@ export default function StartGameScreen({ navigation }: Props) {
             </View>
           </View>
 
-          <View style={{ width: 36, height: 36 }} />
+          <View style={styles.spacer} />
         </View>
     
 
@@ -177,18 +177,33 @@ const styles = StyleSheet.create({
 
   topRow: {
     paddingHorizontal: 4, 
-    height: 44,
+    height: 60,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  
     marginBottom: 40, 
   },
-  centerWrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#6897F3FF',
+    justifyContent: 'center',
     alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  spacer: {
+    width: 50, 
+    height: 50
+  },
+  headerCapsuleWrap: {
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 'center',
+    paddingHorizontal: 10,
   },
   headerCapsule: {
     minWidth: 200,

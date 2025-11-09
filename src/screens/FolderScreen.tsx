@@ -26,7 +26,7 @@ const ICON_PARTY = require('../assets/icon_party.png');
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Folder'>;
 
-const LIGHT_VIOLET = '#C9B6FF';
+const LIGHT_VIOLET = '#6897f3ff';
 
 export default function FolderScreen({ route, navigation }: Props) {
   const { folderId } = route.params;
@@ -60,12 +60,13 @@ export default function FolderScreen({ route, navigation }: Props) {
     <ImageBackground source={BG} resizeMode="cover" style={StyleSheet.absoluteFillObject}>
    
       <Animated.View style={{ flex: 1, paddingTop: 40, opacity: appear, transform: [{ translateY: transY }] }}>
+       
         <View style={styles.topBar}>
-          <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
-            <Image source={ICON_BACK} style={{ width: 36, height: 36 }} />
+          <Pressable onPress={() => navigation.goBack()} hitSlop={10} style={styles.iconWrap}>
+            <Image source={ICON_BACK} style={styles.icon} />
           </Pressable>
 
-          <View style={styles.centerWrap} pointerEvents="none">
+          <View style={styles.headerCapsuleWrap} pointerEvents="none">
             <View style={styles.headerCapsule}>
               <Text style={styles.headerTitle} numberOfLines={1}>
                 {folder.name}
@@ -73,13 +74,13 @@ export default function FolderScreen({ route, navigation }: Props) {
             </View>
           </View>
 
-          <Pressable onPress={() => setOpen(true)} hitSlop={10}>
-            <Image source={ICON_PLUS} style={{ width: 36, height: 36 }} />
+          <Pressable onPress={() => setOpen(true)} hitSlop={10} style={styles.iconWrap}>
+            <Image source={ICON_PLUS} style={styles.icon} />
           </Pressable>
         </View>
 
         {items.length === 0 ? (
-          <View style={styles.empty}>
+          <View style={[styles.empty, { marginTop: 40 }]}>
             <Image source={ICON_PARTY} style={{ width: 32, height: 32, marginBottom: 8 }} />
             <Text style={styles.emptyText}>Nothing here yet — write your first punchline!</Text>
             <Pressable onPress={() => setOpen(true)} style={styles.plusBig}>
@@ -90,7 +91,7 @@ export default function FolderScreen({ route, navigation }: Props) {
           <FlatList
             data={items}
             keyExtractor={i => i.id}
-            contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+            contentContainerStyle={{ padding: 16, paddingBottom: 24, paddingTop: 40 }}
             renderItem={({ item }) => (
               <Pressable onLongPress={() => askDelete(item.id)} style={styles.jokeCard}>
                 <Image source={ICON_PARTY} style={{ width: 26, height: 26, marginRight: 12 }} />
@@ -181,18 +182,28 @@ const styles = StyleSheet.create({
   topBar: {
     paddingTop: 12,
     paddingHorizontal: 16,
-    height: 96,
+    height: 60,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-
-  centerWrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 10,
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: LIGHT_VIOLET,
+    justifyContent: 'center',
     alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  headerCapsuleWrap: {
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 'center',
+    paddingHorizontal: 10,
   },
   headerCapsule: {
     minWidth: 240,
@@ -218,7 +229,6 @@ const styles = StyleSheet.create({
 
   empty: {
     marginHorizontal: 16,
-    marginTop: 20,
     backgroundColor: '#1B1238EE',
     borderRadius: 18,
     padding: 16,

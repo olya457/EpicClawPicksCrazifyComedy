@@ -19,7 +19,7 @@ const BG = require('../assets/onb_bg_stage_purple.png');
 const ICON_PAUSE = require('../assets/icon_pause.png');
 const ICON_BACK = require('../assets/icon_back.png'); 
 
-const LIGHT_VIOLET = '#C9B6FF';
+const LIGHT_VIOLET = '#6897f3ff';
 
 export default function RatingScreen({ route, navigation }: Props) {
  
@@ -78,10 +78,10 @@ export default function RatingScreen({ route, navigation }: Props) {
     <ImageBackground source={BG} resizeMode="cover" style={StyleSheet.absoluteFillObject}>
     
       <View style={styles.topRow}>
-    
-        <View style={{ width: 36, height: 36 }} />
+  
+        <View style={styles.emptyIconWrap} />
 
-        <View style={styles.centerWrap} pointerEvents="none">
+        <View style={styles.headerCapsuleWrap} pointerEvents="none">
           <View style={styles.headerCapsule}>
             <Text style={styles.headerTitle} numberOfLines={1}>
               Rate That Set 🎭
@@ -89,8 +89,8 @@ export default function RatingScreen({ route, navigation }: Props) {
           </View>
         </View>
 
-        <Pressable onPress={() => setPaused(true)} hitSlop={10}>
-          <Image source={ICON_PAUSE} style={{ width: 36, height: 36 }} />
+        <Pressable onPress={() => setPaused(true)} hitSlop={10} style={styles.iconWrap}>
+          <Image source={ICON_PAUSE} style={styles.icon} />
         </Pressable>
       </View>
 
@@ -142,69 +142,6 @@ export default function RatingScreen({ route, navigation }: Props) {
     </ImageBackground>
   );
 }
-
-const styles = StyleSheet.create({
-
-  topRow: {
-    paddingTop: 56, 
-    paddingHorizontal: 16,
-    height: 108,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  centerWrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 56 + 4, 
-    alignItems: 'center',
-  },
-  headerCapsule: {
-    minWidth: 200,
-    paddingHorizontal: 20,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: LIGHT_VIOLET,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 3,
-  },
-  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
-
-
-  centerBox: {
-    marginTop: 40,
-    marginHorizontal: 24,
-    backgroundColor: '#1B1238EE',
-    borderRadius: 18,
-    padding: 16,
-  },
-  label: { color: '#EDE9FF', fontWeight: '800', textAlign: 'center' },
-  sub: { color: '#C7BFFF', marginTop: 6, textAlign: 'center' },
-  task: { color: '#B9B2E9', marginTop: 8, textAlign: 'center' },
-
-  voterRow: { marginTop: 14 },
-  voterName: { color: 'white', marginBottom: 8, textAlign: 'center', fontWeight: '700' },
-  starsRow: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
-  star: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#2C1E6B',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  starActive: { backgroundColor: '#7A4BFF' },
-  starText: { color: '#9B92D7', fontWeight: '800' },
-  starTextActive: { color: 'white' },
-
-  cta: { marginHorizontal: 20, marginBottom: 22, marginTop: 18 },
-});
 
 function PauseModal({
   visible,
@@ -258,3 +195,83 @@ function PauseModal({
     </Modal>
   );
 }
+
+const styles = StyleSheet.create({
+
+  topRow: {
+    paddingTop: 52, 
+    paddingHorizontal: 16,
+    height: 94,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+ 
+  emptyIconWrap: {
+    width: 50,
+    height: 50,
+  },
+ 
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: LIGHT_VIOLET,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+ 
+  headerCapsuleWrap: {
+    flex: 1, 
+    alignItems: 'center',
+    justifyContent: 'center',
+
+  },
+  headerCapsule: {
+    minWidth: 200,
+    paddingHorizontal: 20,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: LIGHT_VIOLET,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+  },
+  headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
+
+  centerBox: {
+    marginTop: 40,
+    marginHorizontal: 24,
+    backgroundColor: '#1B1238EE',
+    borderRadius: 18,
+    padding: 16,
+  },
+  label: { color: '#EDE9FF', fontWeight: '800', textAlign: 'center' },
+  sub: { color: '#C7BFFF', marginTop: 6, textAlign: 'center' },
+  task: { color: '#B9B2E9', marginTop: 8, textAlign: 'center' },
+
+  voterRow: { marginTop: 14 },
+  voterName: { color: 'white', marginBottom: 8, textAlign: 'center', fontWeight: '700' },
+  starsRow: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
+  star: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: '#2C1E6B',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  starActive: { backgroundColor: '#7A4BFF' },
+  starText: { color: '#9B92D7', fontWeight: '800' },
+  starTextActive: { color: 'white' },
+
+  cta: { marginHorizontal: 20, marginBottom: 22, marginTop: 18 },
+});

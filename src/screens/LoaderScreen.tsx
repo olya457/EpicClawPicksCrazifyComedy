@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated, Easing, Image } from 'react-native';
+import { View, StyleSheet, Animated, Easing, ImageBackground, Image } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
-import { gs } from '../theme';
+
+type RootStackParamList = { Loader: undefined; Onboarding: undefined };
+type Props = NativeStackScreenProps<RootStackParamList, 'Loader'>;
 
 const BG_STAGE = require('../assets/loader_bg_stage.png'); 
 const LOGO     = require('../assets/logo.png');           
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Loader'>;
+const gs = {
+  screen: { flex: 1, backgroundColor: '#111' }
+};
 
 export default function LoaderScreen({ navigation }: Props) {
   const opacity = useRef(new Animated.Value(0)).current; 
@@ -21,7 +24,6 @@ export default function LoaderScreen({ navigation }: Props) {
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     }).start(() => {
-
       const pulse = Animated.loop(
         Animated.sequence([
           Animated.timing(scale, {
@@ -54,9 +56,11 @@ export default function LoaderScreen({ navigation }: Props) {
   }, [navigation, opacity, scale]);
 
   return (
-    <View style={gs.screen}>
-      <Image source={BG_STAGE} resizeMode="cover" style={StyleSheet.absoluteFillObject} />
-
+    <ImageBackground 
+      source={BG_STAGE} 
+      resizeMode="cover" 
+      style={gs.screen}
+    >
       <View style={styles.center}>
         <Animated.Image
           source={LOGO}
@@ -67,7 +71,7 @@ export default function LoaderScreen({ navigation }: Props) {
           ]}
         />
       </View>
-    </View>
+    </ImageBackground>
   );
 }
 

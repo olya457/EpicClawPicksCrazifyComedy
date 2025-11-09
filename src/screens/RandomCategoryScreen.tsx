@@ -14,7 +14,6 @@ const LOADER_BG = require('../assets/loader_bg_stage.png');
 const CLAW = require('../assets/claw_idle.png');
 
 const ICON_PAUSE = require('../assets/icon_pause.png');
-
 const ICON_BACK = require('../assets/icon_back.png'); 
 
 const IMG_STORY = require('../assets/Fiascos.png');
@@ -84,7 +83,7 @@ const CATEGORIES = [
   { key: 'Parody Pitch', img: IMG_PARODY },
 ];
 
-const LIGHT_VIOLET = '#C9B6FF'; 
+const LIGHT_VIOLET = '#6897f3ff'; 
 
 export default function RandomCategoryScreen({ route, navigation }: Props) {
   const { players, currentIndex, rounds, round, totals } = route.params;
@@ -156,7 +155,7 @@ export default function RandomCategoryScreen({ route, navigation }: Props) {
     
         <View style={styles.topRow}>
     
-          <View style={styles.leftWrap} pointerEvents="none">
+          <View style={styles.leftWrap}>
             <View style={styles.headerCapsule}>
               <Text style={styles.headerTitle} numberOfLines={1}>
                 {currentName}
@@ -164,8 +163,8 @@ export default function RandomCategoryScreen({ route, navigation }: Props) {
             </View>
           </View>
 
-          <Pressable hitSlop={10} onPress={() => setPaused(true)} style={styles.pauseBtnRight}>
-            <Image source={ICON_PAUSE} style={{ width: 36, height: 36 }} />
+          <Pressable hitSlop={10} onPress={() => setPaused(true)} style={styles.iconWrap}>
+            <Image source={ICON_PAUSE} style={styles.icon} />
           </Pressable>
         </View>
 
@@ -231,24 +230,35 @@ const PILE_TRANSFORMS = [
 ];
 
 const styles = StyleSheet.create({
- 
+
   topRow: {
-    paddingTop: 52, 
+    paddingTop: 44, 
     paddingHorizontal: 16,
-    height: 96, 
+    height: 94, 
     flexDirection: 'row',
-  
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between', 
+    alignItems: 'center',
+    marginBottom: 40, 
+  },
+ 
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: LIGHT_VIOLET,
+    justifyContent: 'center',
     alignItems: 'center',
   },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  
   leftWrap: {
-
     flexGrow: 0,
     marginRight: 'auto', 
   },
-  pauseBtnRight: {
- 
-  },
+
   headerCapsule: {
     minWidth: 160,
     paddingHorizontal: 20,

@@ -8,7 +8,7 @@ import { gs } from '../theme';
 
 const BG = require('../assets/onb_bg_stage_purple.png');
 const ICON_BACK = require('../assets/icon_back.png');
-const LIGHT_VIOLET = '#C9B6FF';
+const LIGHT_VIOLET = '#6897f3ff';
 
 export default function SettingsScreen({ navigation }: any) {
   const { wipeAll } = useJournal();
@@ -58,17 +58,17 @@ export default function SettingsScreen({ navigation }: any) {
     <ImageBackground source={BG} resizeMode="cover" style={StyleSheet.absoluteFillObject}>
       <Animated.View style={[styles.wrap, { opacity: appear, transform: [{ translateY: dy }] }]}>
         <View style={styles.topBar}>
-          <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
-            <Image source={ICON_BACK} style={{ width: 36, height: 36 }} />
+          <Pressable onPress={() => navigation.goBack()} hitSlop={10} style={styles.iconWrap}>
+            <Image source={ICON_BACK} style={styles.icon} />
           </Pressable>
 
-          <View style={styles.centerWrap} pointerEvents="none">
+          <View style={styles.headerCapsuleWrap} pointerEvents="none">
             <View style={styles.headerCapsule}>
               <Text style={styles.headerTitle}>Settings</Text>
             </View>
           </View>
 
-          <View style={{ width: 36, height: 36 }} />
+          <View style={styles.spacer} />
         </View>
 
         <View style={styles.card}>
@@ -77,7 +77,7 @@ export default function SettingsScreen({ navigation }: any) {
             <Switch
               value={notifications}
               onValueChange={setNotifications}
-              trackColor={{ false: '#6A3FB8', true: '#BDA6FF' }}
+              trackColor={{ false: '#8379eaff', true: '#BDA6FF' }}
               thumbColor={notifications ? '#FFFFFF' : '#EDE9FF'}
             />
           </View>
@@ -98,23 +98,44 @@ export default function SettingsScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, paddingHorizontal: 16, paddingTop: 44, paddingBottom: 24 },
-  topBar: { paddingTop: 12, height: 96, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  centerWrap: { position: 'absolute', left: 0, right: 0, top: 10, alignItems: 'center' },
+  topBar: { paddingTop: 12, height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#6897F3FF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  spacer: {
+    width: 50, 
+    height: 50
+  },
+  headerCapsuleWrap: {
+    flex: 1, 
+    alignItems: 'center', 
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
   headerCapsule: {
     minWidth: 200, paddingHorizontal: 20, height: 44, borderRadius: 22, backgroundColor: LIGHT_VIOLET,
     alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6,
     shadowOffset: { width: 0, height: 3 }, elevation: 3,
   },
   headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', textAlign: 'center', letterSpacing: 0.3 },
-  card: { marginTop: 8, backgroundColor: '#2C175F', borderRadius: 24, padding: 16 },
+  card: { marginTop: 48, backgroundColor: '#263669ff', borderRadius: 24, padding: 16 },
   row: {
-    height: 56, borderRadius: 16, backgroundColor: '#8F32C6', paddingHorizontal: 16, marginBottom: 12,
+    height: 56, borderRadius: 16, backgroundColor: '#7f97f3ff', paddingHorizontal: 16, marginBottom: 12,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
   },
   rowText: { color: '#FFFFFF', fontWeight: '800', fontSize: 15 },
   chev: { color: '#FFE8FF', fontSize: 26, lineHeight: 26 },
   rowDestructive: {
-    height: 56, borderRadius: 16, backgroundColor: '#5E1530', borderWidth: 2, borderColor: '#FF3B6B',
+    height: 56, borderRadius: 16, backgroundColor: '#2b0b9eff', borderWidth: 2, borderColor: '#ded883ff',
     paddingHorizontal: 16, marginBottom: 12, alignItems: 'center', justifyContent: 'center',
   },
   rowDestructiveText: { color: '#FFDEE6', fontWeight: '900', fontSize: 15 },

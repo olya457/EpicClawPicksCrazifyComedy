@@ -25,7 +25,7 @@ const BG = require('../assets/onb_bg_stage_purple.png');
 const GIRL = require('../assets/onb_girl_1.png');
 const ICON_BACK = require('../assets/icon_back.png'); 
 
-const LIGHT_VIOLET = '#C9B6FF'; 
+const LIGHT_VIOLET = '#6897f3ff'; 
 
 const VERTICAL_OFFSET = 60;
 
@@ -67,22 +67,22 @@ export default function ResultScreen({ route, navigation }: Props) {
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{
-         
-          paddingTop: top + VERTICAL_OFFSET, 
+          paddingTop: top + 30, 
           paddingBottom: (bottom || 0) + 220,
         }}
         scrollIndicatorInsets={{ top, bottom }}
       >
       
         <Animated.View style={[styles.topRow, { 
-        
+          paddingTop: VERTICAL_OFFSET, 
           opacity: o1, transform: [{ translateY: y1 }] 
         }]}>
-          <Pressable onPress={() => navigation.navigate('Main')} hitSlop={10}>
-            <Image source={ICON_BACK} style={{ width: 36, height: 36 }} />
+        
+          <Pressable onPress={() => navigation.navigate('Main')} hitSlop={10} style={styles.iconWrap}>
+            <Image source={ICON_BACK} style={styles.icon} />
           </Pressable>
 
-          <View style={styles.centerWrap} pointerEvents="none">
+          <View style={styles.headerCapsuleWrap} pointerEvents="none">
             <View style={styles.headerCapsule}>
               <Text style={styles.headerTitle} numberOfLines={1}>
                 Final Standings
@@ -90,15 +90,19 @@ export default function ResultScreen({ route, navigation }: Props) {
             </View>
           </View>
 
-          <View style={{ width: 36, height: 36 }} />
+          <View style={styles.emptyIconWrap} />
         </Animated.View>
   
-        <Animated.View style={[styles.card, { opacity: o2, transform: [{ translateY: y2 }] }]}>
+        <Animated.View style={[styles.card, { 
+            marginTop: 50, 
+            opacity: o2, 
+            transform: [{ translateY: y2 }] 
+          }]}>
           {!!winner && <Text style={styles.winner}>🏆 {winner.name} 🏆</Text>}
 
-          {rows.map(item => (
-            <View key={item.id} style={[styles.row, { marginTop: 8 }]}>
-        
+          {rows.map((item, index) => (
+            <View key={item.id} style={[styles.row, { marginTop: index === 0 ? 0 : 8 }]}>
+              <Text style={styles.name}>{item.name}</Text>
               <Text style={styles.score}>{item.avg.toFixed(1)}</Text>
             </View>
           ))}
@@ -136,20 +140,35 @@ export default function ResultScreen({ route, navigation }: Props) {
 const styles = StyleSheet.create({
  
   topRow: {
- 
-    paddingTop: 14, 
     paddingHorizontal: 16,
-    height: 44 + 14, 
+    height: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 10,
   },
-  centerWrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: LIGHT_VIOLET,
+    justifyContent: 'center',
     alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  emptyIconWrap: {
+    width: 50,
+    height: 50,
+  },
+
+  headerCapsuleWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerCapsule: {
     minWidth: 200,
@@ -168,8 +187,6 @@ const styles = StyleSheet.create({
   headerTitle: { color: '#1B1238', fontSize: 20, fontWeight: '900', letterSpacing: 0.3 },
 
   card: {
-    
-    marginTop: 20,
     marginHorizontal: 24,
     backgroundColor: '#1B1238EE',
     borderRadius: 18,

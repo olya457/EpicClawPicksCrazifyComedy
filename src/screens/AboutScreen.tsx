@@ -86,8 +86,8 @@ export default function AboutScreen({ navigation }: any) {
         renderItem={({ item }) => (
           <ScrollView style={{ width }} contentContainerStyle={styles.pageWrap}>
             <View style={styles.topRow}>
-              <Pressable onPress={() => navigation.goBack()} hitSlop={10}>
-                <Image source={ICON_BACK} style={{ width: 36, height: 36 }} />
+              <Pressable onPress={() => navigation.goBack()} hitSlop={10} style={styles.iconWrap}>
+                <Image source={ICON_BACK} style={styles.icon} />
               </Pressable>
 
               <View style={styles.centerWrap} pointerEvents="none">
@@ -96,7 +96,7 @@ export default function AboutScreen({ navigation }: any) {
                 </View>
               </View>
 
-              <View style={{ width: 36, height: 36 }} />
+              <View style={styles.spacer} />
             </View>
             <Image source={GIRL} style={styles.girl} resizeMode="contain" />
             <View style={styles.textCardOverlap}>
@@ -123,7 +123,7 @@ export default function AboutScreen({ navigation }: any) {
   );
 }
 
-const LIGHT_VIOLET = '#C9B6FF';
+const LIGHT_VIOLET = '#6897f3ff';
 
 const styles = StyleSheet.create({
   pageWrap: { paddingHorizontal: 20, paddingBottom: 28 },
@@ -133,6 +133,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  iconWrap: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#6897F3FF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  icon: { 
+    width: 36, 
+    height: 36, 
+  },
+  spacer: {
+    width: 50, 
+    height: 50
   },
   centerWrap: {
     position: 'absolute',
